@@ -20,23 +20,15 @@ const inter = Inter({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://magiaastarte.com.br";
 
 export const metadata: Metadata = {
-  title: "21 Práticas de Pombagira | Magia Astarte",
-  description:
-    "Aprenda 21 práticas de Pombagira explicadas passo a passo: para que servem, o que você precisa, como fazer e o significado dos principais elementos.",
+  title: "Magia Astarte",
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: "21 Práticas de Pombagira | Magia Astarte",
-    description:
-      "Aprenda 21 práticas de Pombagira explicadas passo a passo: para que servem, o que você precisa, como fazer e o significado dos principais elementos.",
     locale: "pt_BR",
     type: "website",
     siteName: "Magia Astarte",
   },
   twitter: {
     card: "summary_large_image",
-    title: "21 Práticas de Pombagira | Magia Astarte",
-    description:
-      "Aprenda 21 práticas de Pombagira explicadas passo a passo: para que servem, o que você precisa, como fazer e o significado dos principais elementos.",
   },
 };
 

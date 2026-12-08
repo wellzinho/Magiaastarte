@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { productName } from "@/config/checkout";
 import { siteUrl } from "@/lib/site-url";
 
 export const META_DATASET_ID = "1648078539613617";
@@ -126,7 +127,7 @@ export function buildCompraConcluida(sale: SaleWebhook): PurchaseBuildResult {
       custom_data: {
         value,
         currency,
-        content_name: "21 Práticas de Pombagira",
+        content_name: productName,
         content_ids: ["21_praticas_pombagira"],
         content_type: "product",
       },

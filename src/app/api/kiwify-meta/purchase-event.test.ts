@@ -27,7 +27,7 @@ describe("CompraConcluida Kiwify", () => {
     expect(built.event.event_source_url).toBe("https://magiaastarte.com.br/");
     expect(built.event.custom_data.value).toBe(37.9);
     expect(built.event.custom_data.currency).toBe("BRL");
-    expect(built.event.custom_data.content_name).toBe("21 Práticas de Pombagira");
+    expect(built.event.custom_data.content_name).toBe("21 Amarrações Secretas de Pombagira");
     expect(built.event.custom_data.content_ids).toEqual(["21_praticas_pombagira"]);
     expect(built.event.custom_data.content_type).toBe("product");
     expect(JSON.stringify(built.event.custom_data)).not.toMatch(/cliente@example\.com/);

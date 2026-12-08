@@ -1,31 +1,31 @@
-import { SiteHeader } from "@/components/landing/site-header";
-import { Hero } from "@/components/landing/hero";
-import { PainSection } from "@/components/landing/pain-section";
-import { ProductContent } from "@/components/landing/product-content";
-import { AuthoritySection } from "@/components/landing/authority-section";
-import { PricingSection } from "@/components/landing/pricing-section";
-import { Faq } from "@/components/landing/faq";
-import { SiteFooter } from "@/components/landing/site-footer";
-import { StickyCta } from "@/components/landing/sticky-cta";
-import { RevealObserver } from "@/components/ui/reveal-observer";
+import type { Metadata } from "next";
 import { MetaViewContent } from "@/components/analytics/meta-view-content";
+import { AmarracoesPage } from "@/components/landing/amarracoes-page";
+import { getCheckoutHref, productName } from "@/config/checkout";
+import { campaignRitual } from "@/data/amarracoes";
 
-export default function Home() {
-  return (
-    <div className="pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
-      <MetaViewContent />
-      <RevealObserver />
-      <SiteHeader />
-      <main>
-        <Hero />
-        <PainSection />
-        <ProductContent />
-        <PricingSection />
-        <AuthoritySection />
-        <Faq />
-      </main>
-      <SiteFooter />
-      <StickyCta />
-    </div>
-  );
+const title = productName + " | Magia Astarte";
+const description = "Quer reatar, voltar a conversar ou reacender a relação? Escolha pelo momento de vocês e veja como começa uma das 21 amarrações de Pombagira.";
+export const metadata: Metadata = {
+  title, description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Magia Astarte", title, description, url: "/", images: [{ url: "/amarracoes/capa.webp", alt: productName, width: 540, height: 810 }] },
+  twitter: { card: "summary", title, description, images: ["/amarracoes/capa.webp"] },
+};
+
+type Search = Record<string, string | string[] | undefined>;
+
+export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
+  const query = await searchParams;
+  const selected = campaignRitual(query.criativo) ?? campaignRitual(query.utm_content);
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    const first = Array.isArray(value) ? value[0] : value;
+    if (first) params.set(key, first);
+  }
+  if (selected && !params.get("utm_content")) params.set("utm_content", selected);
+  return <>
+    <MetaViewContent />
+    <AmarracoesPage initial={selected ?? "morangos"} fromAd={Boolean(selected)} checkout={getCheckoutHref("practice", params)} />
+  </>;
 }

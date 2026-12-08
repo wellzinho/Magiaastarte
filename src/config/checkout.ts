@@ -1,3 +1,5 @@
+export const productName = "21 Amarrações Secretas de Pombagira";
+
 export type PlanId = "practice" | "autonomy";
 
 export type PlanConfig = {
@@ -8,21 +10,23 @@ export type PlanConfig = {
   priceDisplay: string;
 };
 
-const UTM_KEYS = [
+const CHECKOUT_ATTRIBUTION_KEYS = [
   "utm_source",
   "utm_medium",
   "utm_campaign",
   "utm_content",
   "utm_term",
+  "src",
+  "sck",
 ] as const;
 
 export const plans: Record<PlanId, PlanConfig> = {
   practice: {
     id: "practice",
-    name: "21 Práticas de Pombagira",
+    name: productName,
     checkoutUrl: "https://pay.kiwify.com.br/L3igk0G",
     price: "37,90",
-    priceDisplay: "R$37,90",
+    priceDisplay: "R$ 37,90",
   },
   autonomy: {
     id: "autonomy",
@@ -44,7 +48,7 @@ export function getCheckoutHref(
   return withPageUtms(url, pageSearch);
 }
 
-/** Copies utm_* from the sales page onto the checkout URL. Organic visits stay clean. */
+/** Forwards supported campaign parameters to the checkout. Organic visits stay clean. */
 export function withPageUtms(
   checkoutUrl: string,
   pageSearch?: string | URLSearchParams | null,
@@ -61,7 +65,7 @@ export function withPageUtms(
       : pageSearch;
 
   const target = new URL(checkoutUrl);
-  for (const key of UTM_KEYS) {
+  for (const key of CHECKOUT_ATTRIBUTION_KEYS) {
     if (target.searchParams.has(key)) {
       continue;
     }
