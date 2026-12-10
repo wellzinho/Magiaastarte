@@ -3,61 +3,74 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { chapters, ritualPreviews, type RitualKey } from "@/data/amarracoes";
+import { BuyLink } from "./buy-link";
 import styles from "./amarracoes.module.css";
 
-export function RitualPreview({ initial, fromAd }: { initial: RitualKey; fromAd: boolean }) {
-  const [chapterKey, setChapterKey] = useState(initial);
+export function RitualPreview({ initial, checkout }: { initial: RitualKey; checkout: string }) {
   const [selected, setSelected] = useState(initial);
   const reader = useRef<HTMLDialogElement>(null);
-  const chapter = chapters.find((entry) => entry.preview === chapterKey)!;
-  const featured = ritualPreviews[chapterKey];
-  const selectedPreview = ritualPreviews[selected];
-  const sample = selectedPreview.reader;
+  const chapter = chapters.find(({ samples }) => samples.some((sample) => sample === selected))!;
+  const featured = ritualPreviews[selected];
+  const sample = featured.reader;
+  const fullPage = sample.fullPage;
+
+  const instructions = (
+    <div className={styles.previewExcerpt}>
+      <h4>O que separar</h4>
+      <p>{sample.materials}</p>
+      <h4>{fullPage ? "Como fazer" : "Como começa"}</h4>
+      <ol>{sample.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      {fullPage && <>
+        <h4>Quando fazer</h4><p>{fullPage.timing}</p>
+        <h4>Como encerrar</h4><p>{fullPage.closing}</p>
+      </>}
+    </div>
+  );
 
   function selectSample(key: RitualKey) {
     setSelected(key);
     reader.current?.scrollTo({ top: 0 });
   }
 
-  function openReader() {
-    selectSample(chapterKey);
-    reader.current?.showModal();
-  }
-
   return (
     <section id="amarracoes" className={styles.preview} aria-labelledby="catalog-title">
       <div className={styles.previewInner}>
         <header className={styles.sectionIntro}>
-          <h2 id="catalog-title" className={styles.sectionTitle}>Qual amarração combina com a história de vocês?</h2>
-          <p>Toque no que você está vivendo. Cada capítulo tem sete amarrações. Leia como começa uma delas.</p>
+          <h2 id="catalog-title" className={styles.sectionTitle}>Como está a história de vocês hoje?</h2>
+          <p>Escolha um capítulo para ver uma prática por dentro.</p>
         </header>
         <div className={styles.chapterPicker} role="group" aria-label="Escolha seu capítulo">
-          {chapters.map(({ preview, image, name }) => (
-            <button key={preview} type="button" aria-pressed={preview === chapterKey}
-              aria-controls="conteudo" onClick={() => setChapterKey(preview)}>
-              <Image src={image} width={128} height={76} sizes="(min-width: 830px) 80px, 32vw" alt="" />
-              <span>{name}</span>
+          {chapters.map((item) => (
+            <button key={item.name} type="button" aria-pressed={item === chapter}
+              aria-controls="conteudo" onClick={() => selectSample(item.samples[0])}>
+              <Image src={item.image} width={128} height={76} sizes="(min-width: 830px) 80px, 32vw" alt="" />
+              <span>{item.name}</span>
             </button>
           ))}
         </div>
 
+        {chapter.samples.length > 1 && (
+          <div className={styles.sampleOptions} role="group" aria-label="Práticas deste capítulo">
+            {chapter.samples.map((key) => (
+              <button type="button" key={key} aria-pressed={selected === key}
+                aria-controls="conteudo" onClick={() => selectSample(key)}>{ritualPreviews[key].tab}</button>
+            ))}
+          </div>
+        )}
+
         <article id="conteudo" className={styles.previewSpread} aria-labelledby="preview-title">
           <div className={styles.previewLead}>
             <p className={styles.folio}>
-              {fromAd && chapterKey === initial ? "A amarração do vídeo" : "Amostra do e-book"}
-              <span>Pág. {featured.reader.page}</span>
+              {fullPage ? "Prática completa do e-book" : "Trecho do e-book"}<span>Pág. {sample.page}</span>
             </p>
             <h3 id="preview-title" className={styles.previewTitle} aria-live="polite">{featured.title}</h3>
             <p className={styles.previewDescription}>{featured.description}</p>
-            <div className={styles.previewExcerpt}>
-              <h4>Como começa</h4>
-              <ol>{featured.reader.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-            </div>
+            {instructions}
           </div>
-          <button className={styles.sampleFrame} type="button" aria-haspopup="dialog" onClick={openReader}>
-            <Image key={chapterKey} src={featured.reader.image} width={featured.reader.width}
-              height={featured.reader.height} alt="" sizes="(min-width: 1200px) 520px, (min-width: 830px) 46vw, 84vw" />
-            <span className={styles.sampleCaption}>Ampliar trecho da página {featured.reader.page} <span aria-hidden="true">↗</span></span>
+          <button className={styles.sampleFrame} type="button" aria-haspopup="dialog" onClick={() => reader.current?.showModal()}>
+            <Image key={selected} src={sample.image} width={sample.width} height={sample.height}
+              alt="" sizes="(min-width: 1200px) 520px, (min-width: 830px) 46vw, 84vw" />
+            <span className={styles.sampleCaption}>{fullPage ? "Abrir a página inteira" : "Ampliar trecho"} <span aria-hidden="true">↗</span></span>
           </button>
         </article>
 
@@ -66,39 +79,29 @@ export function RitualPreview({ initial, fromAd }: { initial: RitualKey; fromAd:
             <h3>Neste capítulo também</h3>
             <ul>{chapter.examples.map((name) => <li key={name}>{name}</li>)}</ul>
           </div>
-          <a href="#opcoes">Ver a edição completa <span aria-hidden="true">↓</span></a>
+          <BuyLink href={checkout} placement="sample" />
         </div>
 
-        <dialog ref={reader} className={styles.dialog} aria-labelledby="sample-title" aria-describedby="sample-note"
+        <dialog ref={reader} className={styles.dialog} aria-labelledby="sample-title"
           onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
           <div className={styles.dialogSheet}>
             <div className={styles.dialogTop}>
-              <p id="sample-title">
-                Trecho da página {sample.page}<span className="sr-only"> · {selectedPreview.title}</span>
-              </p>
+              <p id="sample-title">{featured.title} · pág. {sample.page}</p>
               <button type="button" onClick={() => reader.current?.close()} autoFocus>Fechar</button>
             </div>
-            <Image className={styles.readerPage} src={sample.image} width={sample.width} height={sample.height}
-              alt={`Trecho original da página ${sample.page} de ${selectedPreview.title}. O texto está disponível logo abaixo.`}
+            <Image className={styles.readerPage} src={fullPage?.image ?? sample.image} width={sample.width}
+              height={fullPage?.height ?? sample.height} alt={`Página ${sample.page} de ${featured.title}. O texto também está disponível na página de venda.`}
               sizes="(min-width: 760px) 520px, 88vw" />
             <details key={selected} className={styles.originalPage}>
               <summary>Ler em letras maiores</summary>
-              <div className={styles.sampleSteps}>
-                <h2 className={styles.readerTitle}>{selectedPreview.title}</h2>
-                <h3>Materiais</h3>
-                <p>{sample.materials}</p>
-                <h3>Como começa</h3>
-                <ol>{sample.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-              </div>
+              {instructions}
             </details>
-            <div className={styles.sampleOptions} role="group" aria-label="Escolher outra prévia">
-              {chapters.map(({ preview }) => (
-                <button type="button" key={preview} aria-pressed={selected === preview} onClick={() => selectSample(preview)}>
-                  {ritualPreviews[preview].tab}
-                </button>
-              ))}
+            <div className={styles.sampleOptions} role="group" aria-label="Outras páginas do livro">
+              {chapters.flatMap(({ samples }) => samples.map((key) => (
+                <button type="button" key={key} aria-pressed={key === selected}
+                  onClick={() => selectSample(key)}>{ritualPreviews[key].tab}</button>
+              )))}
             </div>
-            <p id="sample-note" className={styles.readerNote}>O restante do preparo está no e-book completo.</p>
           </div>
         </dialog>
       </div>

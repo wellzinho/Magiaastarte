@@ -3,7 +3,7 @@
 import { sendGTMEvent } from "@next/third-parties/google";
 import styles from "./amarracoes.module.css";
 
-type Placement = "hero" | "offer" | "final" | "sticky";
+type Placement = "hero" | "sample" | "offer" | "final" | "sticky";
 
 export function BuyLink({ href, placement }: { href: string; placement: Placement }) {
   return (

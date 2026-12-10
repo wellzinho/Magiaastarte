@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { plans, productName } from "@/config/checkout";
-import { questions, rituals, type RitualKey } from "@/data/amarracoes";
+import { questions, rituals, type EntryKey } from "@/data/amarracoes";
 import { trustSection } from "@/data/landing-content";
 import { ProofGallery } from "@/components/ui/proof-gallery";
 import { HeroScene } from "./hero-scene";
@@ -27,8 +27,9 @@ function Price() {
   return <div className={styles.price}><strong>{plans.practice.priceDisplay}</strong><span>Pagamento único</span></div>;
 }
 
-export function AmarracoesPage({ initial, fromAd, checkout }: { initial: RitualKey; fromAd: boolean; checkout: string }) {
-  const ritual = rituals[initial];
+export function AmarracoesPage({ entry, checkout }: { entry: EntryKey; checkout: string }) {
+  const ritual = rituals[entry];
+  const angle = entry === "geral" || entry === "reatar" ? undefined : entry;
   const [headline, emphasis] = ritual.headline;
 
   return (
@@ -50,36 +51,32 @@ export function AmarracoesPage({ initial, fromAd, checkout }: { initial: RitualK
           <div className={styles.heroInner}>
             <div className={styles.heroIntro}>
               <p className={styles.productName}>{productName}</p>
-              <h1 id="hero-title" data-long-title={initial !== "morangos" || undefined}>
+              <h1 id="hero-title" data-long-title={entry !== "morangos" || undefined}>
                 {headline} <em>{emphasis}</em>
               </h1>
-              <p className={styles.heroDescription}>
-                {fromAd ? ritual.bridge : "Na amarração dos 21 morangos, você escreve o que gostaria de viver de novo com seu amor. O e-book traz o preparo completo dessa e de outras 20 práticas."}
-              </p>
+              <p className={styles.heroDescription}>{ritual.bridge}</p>
             </div>
 
-            <HeroScene key={fromAd ? initial : "principal"}
-              still={fromAd ? ritual.image : "/amarracoes/rosa-em-veludo.webp"}
-              alt={fromAd ? ritual.scene : ""} angle={fromAd ? initial : undefined} />
+            <HeroScene key={entry} still={ritual.image} alt={ritual.scene} angle={angle} />
 
             <div className={styles.heroOffer} id="hero-cta">
               <Price />
               <BuyLink href={checkout} placement="hero" />
-              <p className={styles.heroDelivery}>Acesso por e-mail após aprovação · Compra pela Kiwify</p>
-              <a className={styles.heroSampleLink} href={fromAd ? "#conteudo" : "#amarracoes"}>
-                Ler uma amostra <span aria-hidden="true">↓</span>
+              <p className={styles.heroDelivery}>E-book no seu e-mail após a aprovação pela Kiwify.</p>
+              <a className={styles.heroSampleLink} href="#conteudo">
+                {ritual.sample === "maca" ? "Ler a prática da maçã inteira" : "Ver a prática do anúncio"} <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
         </section>
 
-        <RitualPreview key={initial} initial={initial} fromAd={fromAd} />
+        <RitualPreview key={entry} initial={ritual.sample} checkout={checkout} />
 
         <section id="opcoes" className={styles.offer} aria-labelledby="offer-title">
           <div className={styles.offerInner}>
             <div className={styles.offerStory}>
-              <h2 id="offer-title" className={styles.sectionTitle}>Leve as 21 amarrações completas</h2>
-              <p>Já salvou simpatias e ficou na dúvida de qual fazer? Nesta edição da Magia Astarte, você compara sete opções pra sua situação. Em cada prática, os materiais, a ordem do preparo e como encerrar ficam na mesma página.</p>
+              <h2 id="offer-title" className={styles.sectionTitle}>As 21 amarrações no seu celular</h2>
+              <p>São sete práticas para quem quer reatar, sete para quando o contato esfria e sete para reacender a relação. Escolha a sua e acompanhe os materiais, o preparo e o encerramento na mesma página.</p>
               <section id="relatos" className={styles.reviewPanel} aria-labelledby="relatos-titulo">
                 <h3 id="relatos-titulo">Quem já comprou na Magia Astarte</h3>
                 <figure className={styles.readerQuote}>

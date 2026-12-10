@@ -16,6 +16,8 @@ const CHECKOUT_ATTRIBUTION_KEYS = [
   "utm_campaign",
   "utm_content",
   "utm_term",
+  "utm_id",
+  "fbclid",
   "src",
   "sck",
 ] as const;

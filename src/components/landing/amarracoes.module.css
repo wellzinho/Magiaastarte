@@ -128,6 +128,8 @@
 .sceneStill img { object-position: 23% 51%; }
 .stage[data-angle] .sceneStill img { object-position: 41% 53%; }
 .stage[data-angle="homem"] .sceneStill img { object-position: 35% 57%; }
+.stage[data-angle="maca"] .sceneStill img { object-position: 25% 0%; }
+.stage[data-angle="maca"] .book { right: 4%; height: 69%; top: 24%; }
 .scene::after {
   content: "";
   position: absolute;
@@ -317,6 +319,8 @@
   background: #f5e5dc;
 }
 .previewExcerpt h4 { margin-bottom: .26rem; color: #773045; font-size: .86rem; font-weight: 730; }
+.previewExcerpt p { font-size: .94rem; line-height: 1.45; }
+.previewExcerpt :is(p, ol) + h4 { margin-top: .7rem; }
 .previewExcerpt ol {
   padding-inline-start: 1.18rem;
   list-style: decimal;
@@ -360,7 +364,7 @@
   font-weight: 630;
 }
 .sampleCaption span { font-size: 1.12rem; }
-.readerNote { margin-top: .65rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+
 
 .dialog {
   position: fixed;
@@ -400,23 +404,9 @@
   text-underline-offset: .24em;
 }
 .dialog img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: .75rem; }
-.sampleSteps {
-  margin-top: .8rem;
-  padding: .85rem clamp(.75rem, 3vw, 1.1rem);
-  border: 1px solid var(--rule);
-  border-radius: .85rem;
-  background: var(--paper);
-}
-.readerTitle { margin-bottom: 1.2rem; font: 650 clamp(2rem, 7vw, 3rem)/.98 var(--serif); }
-.originalPage { margin-top: .6rem; color: #782240; }
-.originalPage summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .24em; }
-.sampleSteps h3 { margin: 0 0 .45rem; color: var(--wine); font: 700 1.65rem/1 var(--serif); }
-.sampleSteps p + h3 { margin-top: .8rem; }
-.sampleSteps ol { padding-inline-start: 1.25rem; list-style: decimal; font-size: 1rem; line-height: 1.5; }
-.sampleSteps li { padding-inline-start: .16rem; }
-.sampleSteps li::marker { color: var(--wine); font-weight: 700; }
-.sampleSteps li + li { margin-top: .4rem; }
-.sampleOptions { display: flex; flex-wrap: wrap; gap: .45rem; padding-top: .75rem; }
+.originalPage summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine); cursor: pointer; text-decoration: underline; }
+.dialog .sampleOptions { margin: .6rem 0 0; }
+.sampleOptions { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .85rem; }
 .sampleOptions button {
   min-height: 44px;
   padding: .3rem .72rem;
@@ -522,7 +512,7 @@
   list-style: disc;
 }
 .chapterMore li::marker { color: var(--wine); }
-.chapterMore a, .reviewDisclosure summary {
+.reviewDisclosure summary {
   display: inline-flex;
   align-items: center;
   gap: .47rem;
@@ -532,7 +522,7 @@
   text-decoration: underline;
   text-underline-offset: .23em;
 }
-.chapterMore a { color: #792541; }
+.chapterMore .buy { width: min(100%, 19rem); }
 .readerPage { margin-top: .65rem; }
 .faqInner {
   display: grid;
@@ -718,7 +708,8 @@
 }
 @media (max-width: 829px) and (max-height: 670px) {
   .heroInner { gap: .8rem; padding-block: 1.15rem 1.12rem; }
-  .stage { height: clamp(9rem, 26.5dvh, 12rem); aspect-ratio: auto; }
+  .stage { height: clamp(7rem, 21dvh, 10rem); aspect-ratio: auto; }
+  .heroDescription { font-size: .94rem; line-height: 1.36; }
   .hero h1 { font-size: clamp(2.78rem, 12.8vw, 4.4rem); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -26,6 +26,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   if (selected && !params.get("utm_content")) params.set("utm_content", selected);
   return <>
     <MetaViewContent />
-    <AmarracoesPage initial={selected ?? "morangos"} fromAd={Boolean(selected)} checkout={getCheckoutHref("practice", params)} />
+    <AmarracoesPage entry={selected ?? "geral"} checkout={getCheckoutHref("practice", params)} />
   </>;
 }
